@@ -1,0 +1,8 @@
+const {order,page}=require('./tea')
+const assert=require('node:assert/strict')
+assert.equal(order('Taro',2).cents,1050)
+assert.match(page(),/10\.50/)
+for (const qty of [0,-1,1.5,21]) assert.throws(()=>order('Taro',qty),RangeError)
+assert.throws(()=>order('Other',1),RangeError)
+assert.equal(order('Jasmine',1).id,2)
+console.log('POS checks passed')
